@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sthandiwe - Demo Dashboard | Sample Data</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { font-family: Arial; background: #f8f9fa; padding: 20px; }
+.top { background: #1DBF73; color: white; padding: 15px; border-radius: 10px; }
+.card { background: white; padding: 15px; border-radius: 10px; margin: 10px; display: inline-block; width: 200px; box-shadow: 0 2px 5px #ddd; }
+.badge { background: #FFC107; padding: 3px 8px; border-radius: 10px; font-size: 12px; color: black; }
+.chart-box { background: white; padding: 20px; border-radius: 10px; margin-top: 10px; max-width: 600px; }
+button { background: #1DBF73; color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid #0b6b3a; outline-offset: 2px; }
+.chart-error { color: #8b0000; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="top">
+<h2>Sthandiwe Luthuli - Freelancing Dashboard</h2>
+<p><span class="badge">DEMO - SAMPLE DATA FOR PORTFOLIO</span> - This shows what I can build for your business</p>
+</div>
+
+<div class="card"><h3>Total Sales</h3><h2>R 4,850</h2><p>+12% this week</p></div>
+<div class="card"><h3>Orders</h3><h2>24</h2><p>3 pending</p></div>
+<div class="card"><h3>Customers</h3><h2>18</h2><p>5 new</p></div>
+<div class="card"><h3>Top Product</h3><h2>Vanilla Musk</h2><p>9 sold</p></div>
+
+<div class="chart-box">
+<h3>Sales This Week (Sample)</h3>
+<canvas id="myChart"></canvas>
+</div>
+
+<div class="chart-box">
+<h3>Try it - Change a number:</h3>
+<p>Monday sales: <input type="number" id="monInput" value="450" min="0" step="1" aria-label="Monday sales"> <button type="button" onclick="updateChart()">Update Chart</button></p>
+<p id="chartMessage" role="status" aria-live="polite"></p>
+<p>This is what I can build for YOU with YOUR real numbers.</p>
+</div>
+
+<script>
+let chart = null;
+
+function showChartMessage(message, isError = false) {
+  const messageElement = document.getElementById('chartMessage');
+  messageElement.textContent = message;
+  messageElement.className = isError ? 'chart-error' : '';
+}
+
+if (typeof Chart === 'undefined') {
+  showChartMessage('The chart could not load. Please check your internet connection and refresh the page.', true);
+} else {
+  const myData = [450, 620, 380, 800, 950, 1200, 650];
+  const ctx = document.getElementById('myChart').getContext('2d');
+  chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      datasets: [{ label: 'Sales (R)', data: myData, backgroundColor: '#1DBF73' }]
+    }
+  });
+}
+
+function updateChart() {
+  if (!chart) {
+    showChartMessage('The chart is unavailable until the page is refreshed.', true);
+    return;
+  }
+
+  const input = document.getElementById('monInput');
+  const newVal = Number(input.value);
+
+  if (input.value.trim() === '' || !Number.isFinite(newVal) || newVal < 0) {
+    showChartMessage('Enter a valid sales amount that is zero or greater.', true);
+    input.focus();
+    return;
+  }
+
+  chart.data.datasets[0].data[0] = newVal;
+  chart.update();
+  showChartMessage('Monday sales updated.');
+}
+</script>
+
+</body>
+</html>
